@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  doc-generator:
+    build: .
+    container_name: doc-gen-agent
+    ports:
+      - "8000:8000"
+    volumes:
+      # 1. Map your current folder (.) to the container's folder (/app)
+      # This allows the container to read 'project.py' from your actual laptop!
+      - .:/app
+      
+      # 2. Pass the .env file explicitly
+    env_file:
+      - .env
+    environment:
+      # Double check the variable name matches your .env exactly
+      - LLM_API_KEY=${LLM_API_KEY}
